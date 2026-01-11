@@ -1,0 +1,373 @@
+/* Responsive Design */
+
+/* Tablet Landscape (1024px and up) */
+@media (min-width: 1024px) {
+    .content-area {
+        padding: 30px;
+    }
+
+    .nav-tabs {
+        justify-content: center;
+    }
+
+    .nav-item {
+        min-width: 150px;
+    }
+}
+
+/* Tablet Portrait (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    .content-area {
+        padding: 20px;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .header h2 {
+        font-size: 18px;
+    }
+
+    .nav-tabs {
+        padding: 10px 15px;
+    }
+
+    .nav-item {
+        min-width: 100px;
+        padding: 10px 15px;
+    }
+
+    .nav-item .icon {
+        font-size: 20px;
+    }
+
+    .nav-item span {
+        font-size: 12px;
+    }
+
+    .module-header h3 {
+        font-size: 20px;
+    }
+
+    .conversation-area {
+        gap: 20px;
+    }
+
+    .speaker-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .subtitle-text {
+        font-size: 16px;
+    }
+
+    .reading-content {
+        padding: 25px;
+        font-size: 16px;
+    }
+
+    .mindmap-container {
+        padding: 25px;
+    }
+}
+
+/* Mobile (max 767px) */
+@media (max-width: 767px) {
+    .content-area {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-tabs {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .nav-item {
+        min-width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-item .icon {
+        font-size: 20px;
+    }
+
+    .nav-item span {
+        font-size: 12px;
+    }
+
+    .progress-container {
+        padding: 10px 15px;
+    }
+
+    .module-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .audio-podcast-container,
+    .paragraph-section,
+    .reading-content,
+    .mindmap-container,
+    .quiz-content,
+    .discussion-content,
+    .vocabulary-panel,
+    .quiz-results,
+    .discussion-history {
+        padding: 20px;
+    }
+
+    .conversation-area {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .speaker-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .subtitle-text {
+        font-size: 14px;
+    }
+
+    .audio-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .audio-btn {
+        width: 100%;
+    }
+
+    .audio-time {
+        text-align: center;
+    }
+
+    .audio-speed-control {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .difficulty-toggle {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .difficulty-btn {
+        width: 100%;
+    }
+
+    .reading-content {
+        font-size: 15px;
+        padding: 20px;
+    }
+
+    .quiz-item {
+        padding: 20px;
+    }
+
+    .quiz-item .question {
+        font-size: 16px;
+    }
+
+    .discussion-content .question {
+        font-size: 16px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .fill-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fill-item label {
+        flex: none;
+        margin-bottom: 5px;
+    }
+
+    .fill-item input {
+        width: 100%;
+    }
+
+    .quiz-option,
+    .discussion-option {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .quiz-option input[type="radio"],
+    .discussion-option input[type="radio"] {
+        margin-right: 0;
+    }
+
+    #vocabulary-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small Mobile (max 480px) */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 25px;
+    }
+
+    .login-card h1 {
+        font-size: 22px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px 24px;
+    }
+
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .student-info {
+        font-size: 12px;
+    }
+
+    .btn-small {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .subtitle-text {
+        font-size: 13px;
+    }
+
+    .reading-content {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .quiz-item .question,
+    .discussion-content .question {
+        font-size: 15px;
+    }
+
+    .module-status {
+        font-size: 20px;
+    }
+}
+
+/* High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2),
+       (min-resolution: 192dpi) {
+    .speaker-avatar,
+    .audio-btn,
+    .audio-btn-small {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .nav-tabs,
+    .progress-container,
+    .footer {
+        display: none !important;
+    }
+
+    .content-area {
+        max-width: none;
+        padding: 0;
+    }
+
+    .module {
+        display: block !important;
+        page-break-after: always;
+    }
+
+    .module.active {
+        animation: none;
+    }
+}
+
+/* Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover,
+    .nav-item:hover,
+    .quiz-option:hover,
+    .discussion-option:hover,
+    .vocabulary-item:hover,
+    .mindmap-node:hover {
+        transform: none;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .audio-btn:hover,
+    .audio-btn-small:hover {
+        transform: scale(1.05);
+    }
+
+    .audio-btn:active,
+    .audio-btn-small:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-light: #1a1a1a;
+        --background-white: #2a2a2a;
+        --text-dark: #e0e0e0;
+        --border-color: #3a3a3a;
+        --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+        --shadow-large: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-card {
+        box-shadow: var(--shadow-large);
+    }
+
+    .audio-player,
+    .subtitle-area,
+    .fill-item input,
+    #discussion-text {
+        background: var(--background-white);
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

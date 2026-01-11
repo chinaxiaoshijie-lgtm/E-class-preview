@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuvalu - Interactive Preview</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Login Section -->
+    <section id="login-section" class="login-section">
+        <div class="login-container">
+            <div class="login-card">
+                <h1 data-i18n="login.title">Tu Preview</h1>
+                <p data-i18n="login.subtitle">Interactive Learning Platform</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="student-id" data-i18n="login.studentId">Student ID</label>
+                        <input type="tel" id="student-id" pattern="[0-9]*" inputmode="numeric" maxlength="8" placeholder="Enter your ID" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="login.start">Start Learning</button>
+                    <p id="login-error" class="error-message"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Section (Hidden by default) -->
+    <section id="main-app" class="main-app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h2 data-i18n="app.title">Tuvalu - a disaster waiting to happen</h2>
+                <p class="student-info"><span data-i18n="app.student">Student:</span> <span id="display-student-id"></span></p>
+            </div>
+            <div class="header-right">
+                <button id="lang-toggle" class="btn btn-small">EN / 中文</button>
+                <button id="data-export" class="btn btn-small" data-i18n="app.export">Export Data</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-item active" data-module="audio-briefing">
+                <span class="icon">📢</span>
+                <span data-i18n="nav.audio">Audio</span>
+            </button>
+            <button class="nav-item" data-module="listening">
+                <span class="icon">🎧</span>
+                <span data-i18n="nav.listening">Listening</span>
+            </button>
+            <button class="nav-item" data-module="reading">
+                <span class="icon">📖</span>
+                <span data-i18n="nav.reading">Reading</span>
+            </button>
+            <button class="nav-item" data-module="mindmap">
+                <span class="icon">🧠</span>
+                <span data-i18n="nav.mindmap">Mind Map</span>
+            </button>
+            <button class="nav-item" data-module="quiz">
+                <span class="icon">📝</span>
+                <span data-i18n="nav.quiz">Quiz</span>
+            </button>
+            <button class="nav-item" data-module="discussion">
+                <span class="icon">💬</span>
+                <span data-i18n="nav.discussion">Discussion</span>
+            </button>
+        </nav>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="overall-progress"></div>
+            <span class="progress-text"><span id="progress-percentage">0</span>%</span>
+        </div>
+
+        <!-- Module Content Area -->
+        <main class="content-area">
+            <!-- Audio Briefing Module -->
+            <section id="audio-briefing" class="module active">
+                <div class="module-header">
+                    <h3 data-i18n="audioBriefing.title">AI Audio Briefing (5-Min Podcast)</h3>
+                </div>
+                <div class="audio-podcast-container">
+                    <div class="conversation-area">
+                        <div class="speaker alex">
+                            <div class="speaker-avatar">👨‍💻</div>
+                            <div class="speaker-name">Alex</div>
+                        </div>
+                        <div class="speaker sarah">
+                            <div class="speaker-avatar">👩‍🏫</div>
+                            <div class="speaker-name">Sarah</div>
+                        </div>
+                    </div>
+                    <div class="audio-player">
+                        <audio id="audio-briefing-player" preload="metadata">
+                            <source src="audio/media5.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div class="audio-controls">
+                            <button id="audio-play-pause" class="audio-btn">▶️</button>
+                            <div class="audio-progress">
+                                <input type="range" id="audio-progress-bar" min="0" max="100" value="0">
+                            </div>
+                            <div class="audio-time">
+                                <span id="audio-current-time">0:00</span> / <span id="audio-duration">0:00</span>
+                            </div>
+                        </div>
+                        <div class="audio-speed-control">
+                            <span data-i18n="audio.speed">Speed:</span>
+                            <button class="speed-btn active" data-speed="1">1x</button>
+                            <button class="speed-btn" data-speed="1.25">1.25x</button>
+                            <button class="speed-btn" data-speed="1.5">1.5x</button>
+                        </div>
+                    </div>
+                    <div class="subtitle-area">
+                        <div id="subtitle-display" class="subtitle-text"></div>
+                    </div>
+                    <button id="toggle-translation" class="btn btn-small" data-i18n="audio.toggleTranslation">Show Translation</button>
+                </div>
+            </section>
+
+            <!-- Listening Practice Module -->
+            <section id="listening" class="module hidden">
+                <div class="module-header">
+                    <h3 data-i18n="listening.title">Listening Practice</h3>
+                </div>
+                <div class="listening-content">
+                    <div class="paragraph-section" id="paragraph-1">
+                        <h4>Paragraph 1</h4>
+                        <div class="audio-player-mini">
+                            <audio id="audio-1" preload="metadata">
+                                <source src="audio/media1.m4a" type="audio/mp4">
+                            </audio>
+                            <button class="audio-btn-small" data-audio="audio-1">▶️</button>
+                        </div>
+                        <div class="quiz-area">
+                            <p class="question" data-i18n="listening.p1.question">What is happening to Tuvalu?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="p1-q" value="a">
+                                    <span data-i18n="listening.p1.optionA">It's growing</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="p1-q" value="b">
+                                    <span data-i18n="listening.p1.optionB">It's disappearing</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="p1-q" value="c">
+                                    <span data-i18n="listening.p1.optionC">It's becoming larger</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="paragraph-section" id="paragraph-2-3">
+                        <h4>Paragraph 2-3</h4>
+                        <div class="audio-player-mini">
+                            <audio id="audio-2" preload="metadata">
+                                <source src="audio/media2.m4a" type="audio/mp4">
+                            </audio>
+                            <button class="audio-btn-small" data-audio="audio-2">▶️</button>
+                        </div>
+                        <div class="fill-in-blanks">
+                            <p data-i18n="listening.p23.intro">Complete the blanks:</p>
+                            <form id="p23-form">
+                                <div class="fill-item">
+                                    <label>1. Nearest neighbor: </label>
+                                    <input type="text" name="neighbor" placeholder="Answer">
+                                </div>
+                                <div class="fill-item">
+                                    <label>2. Distance: </label>
+                                    <input type="text" name="distance" placeholder="Answer">
+                                </div>
+                                <div class="fill-item">
+                                    <label>3. Meaning: </label>
+                                    <input type="text" name="meaning" placeholder="Answer">
+                                </div>
+                                <button type="submit" class="btn btn-small" data-i18n="listening.check">Check</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="paragraph-section" id="paragraph-4-6">
+                        <h4>Paragraph 4-6</h4>
+                        <div class="audio-player-mini">
+                            <audio id="audio-3" preload="metadata">
+                                <source src="audio/media3.m4a" type="audio/mp4">
+                            </audio>
+                            <button class="audio-btn-small" data-audio="audio-3">▶️</button>
+                        </div>
+                        <div class="fill-in-blanks">
+                            <p data-i18n="listening.p46.intro">Complete the blanks:</p>
+                            <form id="p46-form">
+                                <div class="fill-item">
+                                    <label>1. Global warming has begun to _____ and _____.</label>
+                                    <input type="text" name="action1" placeholder="Answer">
+                                </div>
+                                <button type="submit" class="btn btn-small" data-i18n="listening.check">Check</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="paragraph-section" id="paragraph-7-8">
+                        <h4>Paragraph 7-8</h4>
+                        <div class="audio-player-mini">
+                            <audio id="audio-4" preload="metadata">
+                                <source src="audio/media4.m4a" type="audio/mp4">
+                            </audio>
+                            <button class="audio-btn-small" data-audio="audio-4">▶️</button>
+                        </div>
+                        <div class="quiz-area">
+                            <p class="question" data-i18n="listening.p78.question1">1. What will Tuvaluans have to do?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="p78-q1" value="a">
+                                    <span data-i18n="listening.p78.optionA1">Stay and fight</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="p78-q1" value="b">
+                                    <span data-i18n="listening.p78.optionB1">Leave their islands</span>
+                                </label>
+                            </div>
+                            <p class="question" data-i18n="listening.p78.question2">2. Which country will take in Tuvaluans?</p>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="p78-q2" value="a">
+                                    <span>New Zealand</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="p78-q2" value="b">
+                                    <span>Australia</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reading Module -->
+            <section id="reading" class="module hidden">
+                <div class="module-header">
+                    <h3 data-i18n="reading.title">Adaptive Reading</h3>
+                    <div class="difficulty-toggle">
+                        <button class="difficulty-btn active" data-level="basic" data-i18n="reading.basic">Basic</button>
+                        <button class="difficulty-btn" data-level="advanced" data-i18n="reading.advanced">Advanced</button>
+                    </div>
+                </div>
+                <div class="reading-content" id="reading-text">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="vocabulary-panel" id="vocabulary-panel">
+                    <h4 data-i18n="reading.vocabulary">Vocabulary</h4>
+                    <div id="vocabulary-list"></div>
+                </div>
+            </section>
+
+            <!-- Mind Map Module -->
+            <section id="mindmap" class="module hidden">
+                <div class="module-header">
+                    <h3 data-i18n="mindmap.title">Mind Map</h3>
+                </div>
+                <div class="mindmap-container" id="mindmap-content">
+                    <!-- Mind map will be rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- Quiz Module -->
+            <section id="quiz" class="module hidden">
+                <div class="module-header">
+                    <h3 data-i18n="quiz.title">Quiz</h3>
+                </div>
+                <div class="quiz-content" id="quiz-content">
+                    <!-- Quiz questions will be loaded dynamically -->
+                </div>
+                <div class="quiz-results" id="quiz-results">
+                    <h4 data-i18n="quiz.results">Results</h4>
+                    <p><span data-i18n="quiz.score">Score:</span> <span id="quiz-score">0</span> / <span id="quiz-total">0</span></p>
+                    <p><span data-i18n="quiz.percentage">Percentage:</span> <span id="quiz-percentage">0</span>%</p>
+                </div>
+            </section>
+
+            <!-- Discussion Module -->
+            <section id="discussion" class="module hidden">
+                <div class="module-header">
+                    <h3 data-i18n="discussion.title">Discussion</h3>
+                </div>
+                <div class="discussion-content">
+                    <p class="question" data-i18n="discussion.question">What do you think is the purpose of this article?</p>
+                    <div class="discussion-options">
+                        <label class="discussion-option">
+                            <input type="radio" name="discussion-q" value="a">
+                            <span data-i18n="discussion.optionA">To introduce Tuvalu and attract tourists</span>
+                        </label>
+                        <label class="discussion-option">
+                            <input type="radio" name="discussion-q" value="b">
+                            <span data-i18n="discussion.optionB">To ask other countries to help Tuvalu</span>
+                        </label>
+                        <label class="discussion-option">
+                            <input type="radio" name="discussion-q" value="c">
+                            <span data-i18n="discussion.optionC">To call on people to protect the environment</span>
+                        </label>
+                        <label class="discussion-option">
+                            <input type="radio" name="discussion-q" value="d">
+                            <span data-i18n="discussion.optionD">To criticize big countries</span>
+                        </label>
+                    </div>
+                    <div class="discussion-answer">
+                        <h4 data-i18n="discussion.yourAnswer">Your Answer:</h4>
+                        <textarea id="discussion-text" rows="6" placeholder="Share your thoughts..." data-i18n-placeholder="discussion.placeholder"></textarea>
+                        <div class="char-count"><span id="char-count">0</span> / <span data-i18n="discussion.maxChars">500</span></div>
+                        <button id="submit-discussion" class="btn btn-primary" data-i18n="discussion.submit">Submit</button>
+                    </div>
+                </div>
+                <div class="discussion-history">
+                    <h4 data-i18n="discussion.history">Your History</h4>
+                    <div id="discussion-history-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-i18n="footer.progress">Progress:</p>
+            <div class="module-progress">
+                <span class="module-status" id="status-audio-briefing">📢</span>
+                <span class="module-status" id="status-listening">🎧</span>
+                <span class="module-status" id="status-reading">📖</span>
+                <span class="module-status" id="status-mindmap">🧠</span>
+                <span class="module-status" id="status-quiz">📝</span>
+                <span class="module-status" id="status-discussion">💬</span>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Scripts -->
+    <!-- Core Utilities (must load first) -->
+    <script src="js/utils.js"></script>
+    <!-- Data Files -->
+    <script src="data/data.js"></script>
+    <script src="data/course-content.js"></script>
+    <script src="data/mindmap.js"></script>
+    <script src="data/quiz.js"></script>
+    <script src="data/i18n.js"></script>
+    <!-- i18n Module (needs data files) -->
+    <script src="js/i18n.js"></script>
+    <!-- Login Module (needs utils) -->
+    <script src="js/login.js"></script>
+    <!-- Audio Module -->
+    <script src="js/audio.js"></script>
+    <!-- Reading & Mind Map Modules -->
+    <script src="js/reading.js"></script>
+    <!-- Quiz & Discussion Modules -->
+    <script src="js/quiz.js"></script>
+    <!-- Data Management Module -->
+    <script src="js/data-management.js"></script>
+    <!-- Main App (loads last) -->
+    <script src="js/main.js"></script>
+</body>
+</html>
