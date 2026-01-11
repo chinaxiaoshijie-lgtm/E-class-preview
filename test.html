@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.module { display: none; }
+.module.active { display: block; border: 2px solid red; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="module active">Module 1 (active)</div>
+<div class="module hidden">Module 2 (hidden)</div>
+<div class="module hidden">Module 3 (hidden)</div>
+<script>
+const modules = document.querySelectorAll('.module');
+modules.forEach(module => {
+    module.classList.remove('active');
+    if (module.textContent.includes('2')) {
+        module.classList.add('active');
+    }
+});
+console.log('Module 2 should now be active');
+</script>
+</body>
+</html>

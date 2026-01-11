@@ -79,8 +79,6 @@ document.addEventListener('DOMContentLoaded', function() {
             studentIdInput.classList.remove('shake');
         }, 500);
     }
-        }, 500);
-    }
 
     function initializeApp(studentId) {
         // Update global student ID

@@ -178,6 +178,11 @@ function updateDynamicContent(lang) {
 
 // Reading Functions
 function getParagraphContent(level, paragraphKey) {
+    if (typeof courseContent === 'undefined') {
+        console.error('courseContent is not defined');
+        return '';
+    }
+
     const paragraph = courseContent.paragraphs[level][paragraphKey];
     if (!paragraph) return '';
 
@@ -185,6 +190,11 @@ function getParagraphContent(level, paragraphKey) {
 }
 
 function getVocabularyList() {
+    if (typeof courseContent === 'undefined') {
+        console.error('courseContent is not defined');
+        return [];
+    }
+
     return Object.entries(courseContent.vocabulary).map(([word, data]) => ({
         word,
         definition: data.definition[window.currentLanguage] || data.definition.en,
@@ -194,7 +204,15 @@ function getVocabularyList() {
 
 function loadReadingContent(level) {
     const readingContent = document.getElementById('reading-text');
-    if (!readingContent) return;
+    if (!readingContent) {
+        console.warn('Reading content container not found');
+        return;
+    }
+
+    if (!window.currentLanguage) {
+        console.warn('Current language not set, using default "en"');
+        window.currentLanguage = 'en';
+    }
 
     // Get paragraphs in current language
     const p1 = getParagraphContent(level, 'p1');
@@ -344,6 +362,11 @@ function trackWordClick(word) {
 
 // Mind Map Functions
 function getMindMapData() {
+    if (typeof mindMapData === 'undefined') {
+        console.error('mindMapData is not defined');
+        return { title: 'Mind Map', nodes: [] };
+    }
+
     return {
         title: mindMapData.title[window.currentLanguage] || mindMapData.title.en,
         nodes: mindMapData.nodes.map(node => ({
@@ -359,7 +382,15 @@ function getMindMapData() {
 
 function renderMindMap() {
     const mindmapContainer = document.getElementById('mindmap-content');
-    if (!mindmapContainer) return;
+    if (!mindmapContainer) {
+        console.warn('Mind map container not found');
+        return;
+    }
+
+    if (!window.currentLanguage) {
+        console.warn('Current language not set, using default "en"');
+        window.currentLanguage = 'en';
+    }
 
     const data = getMindMapData();
 
@@ -420,6 +451,11 @@ function renderMindMap() {
 
 // Quiz Functions
 function getQuizData() {
+    if (typeof quizData === 'undefined') {
+        console.error('quizData is not defined');
+        return [];
+    }
+
     return quizData.questions.map(question => ({
         ...question,
         question: question.question[window.currentLanguage] || question.question.en,
@@ -440,7 +476,15 @@ function getQuizData() {
 
 function loadQuizQuestions() {
     const quizContent = document.getElementById('quiz-content');
-    if (!quizContent) return;
+    if (!quizContent) {
+        console.warn('Quiz content container not found');
+        return;
+    }
+
+    if (!window.currentLanguage) {
+        console.warn('Current language not set, using default "en"');
+        window.currentLanguage = 'en';
+    }
 
     const questions = getQuizData();
 

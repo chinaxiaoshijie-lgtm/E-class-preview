@@ -13,6 +13,90 @@ document.addEventListener('DOMContentLoaded', function() {
     let audioSpeed = 1;
     let isPlaying = false;
 
+// Mini Audio Players for Listening Section
+    window.initMiniAudioPlayers = function() {
+        const miniPlayers = document.querySelectorAll('.audio-player-mini');
+
+        miniPlayers.forEach(player => {
+            const playBtn = player.querySelector('.audio-btn-small');
+            const audioId = playBtn.getAttribute('data-audio');
+            const audio = document.getElementById(audioId);
+
+            if (playBtn && audio) {
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        // Pause all other audio
+                        document.querySelectorAll('audio').forEach(a => {
+                            if (a !== audio) {
+                                a.pause();
+                            }
+                        });
+                        // Reset all buttons
+                        document.querySelectorAll('.audio-btn-small').forEach(btn => {
+                            btn.textContent = '▶️';
+                        });
+
+                        audio.play();
+                        playBtn.textContent = '⏸️';
+
+                        // Track module start
+                        const paragraphId = player.closest('.paragraph-section').id;
+                        trackModuleStart('listening');
+
+                    } else {
+                        audio.pause();
+                        playBtn.textContent = '▶️';
+                    }
+                });
+
+                audio.addEventListener('ended', () => {
+                    playBtn.textContent = '▶️';
+                    showToast('Audio playback completed!', 2000, 'info');
+
+                    // Track listening progress
+                    const paragraphId = player.closest('.paragraph-section').id;
+                    trackListeningProgress(paragraphId);
+                });
+
+                audio.addEventListener('error', (e) => {
+                    console.error('Audio error:', e);
+                    showToast('Error loading audio', 2000, 'error');
+                });
+            }
+        });
+    };
+
+    // Track listening progress
+    function trackListeningProgress(paragraphId) {
+        if (!window.currentStudentId) return;
+
+        const progressData = loadFromLocalStorage(`tuvalu_${window.currentStudentId}_listening_progress`, {});
+
+        if (!progressData[paragraphId]) {
+            progressData[paragraphId] = {
+                completedAt: getCurrentTimestamp(),
+                playCount: 1
+            };
+        } else {
+            progressData[paragraphId].playCount = (progressData[paragraphId].playCount || 0) + 1;
+        }
+
+        saveToLocalStorage(`tuvalu_${window.currentStudentId}_listening_progress`, progressData);
+
+        // Check if all paragraphs are completed
+        checkListeningCompletion();
+    }
+
+    function checkListeningCompletion() {
+        const progressData = loadFromLocalStorage(`tuvalu_${window.currentStudentId}_listening_progress`, {});
+        const allParagraphs = ['paragraph-1', 'paragraph-2-3', 'paragraph-4-6', 'paragraph-7-8'];
+        const completed = allParagraphs.every(p => progressData[p]);
+
+        if (completed) {
+            trackModuleCompletion('listening');
+        }
+    }
+
     // Initialize audio player
     if (audioBriefingPlayer) {
         initAudioPlayer();
@@ -174,135 +258,4 @@ document.addEventListener('DOMContentLoaded', function() {
             sarahSpeaker.classList.add('active');
         }
     }
-}
-
-// Mini Audio Players for Listening Section
-function initMiniAudioPlayers() {
-    const miniPlayers = document.querySelectorAll('.audio-player-mini');
-
-    miniPlayers.forEach(player => {
-        const playBtn = player.querySelector('.audio-btn-small');
-        const audioId = playBtn.getAttribute('data-audio');
-        const audio = document.getElementById(audioId);
-
-        if (playBtn && audio) {
-            playBtn.addEventListener('click', () => {
-                if (audio.paused) {
-                    // Pause all other audio
-                    document.querySelectorAll('audio').forEach(a => {
-                        if (a !== audio) {
-                            a.pause();
-                        }
-                    });
-                    // Reset all buttons
-                    document.querySelectorAll('.audio-btn-small').forEach(btn => {
-                        btn.textContent = '▶️';
-                    });
-
-                    audio.play();
-                    playBtn.textContent = '⏸️';
-
-                    // Track module start
-                    const paragraphId = player.closest('.paragraph-section').id;
-                    trackModuleStart('listening');
-
-                } else {
-                    audio.pause();
-                    playBtn.textContent = '▶️';
-                }
-            });
-
-            audio.addEventListener('ended', () => {
-                playBtn.textContent = '▶️';
-                showToast('Audio playback completed!', 2000, 'info');
-
-                // Track listening completion
-                const paragraphId = player.closest('.paragraph-section').id;
-                trackListeningProgress(paragraphId);
-            });
-
-            audio.addEventListener('error', (e) => {
-                console.error('Audio error:', e);
-                showToast('Error loading audio', 2000, 'error');
-            });
-        }
-    });
-}
-
-// Track listening progress
-function trackListeningProgress(paragraphId) {
-    if (!window.currentStudentId) return;
-
-    const progressData = loadFromLocalStorage(`tuvalu_${window.currentStudentId}_listening_progress`, {});
-
-    if (!progressData[paragraphId]) {
-        progressData[paragraphId] = {
-            completedAt: getCurrentTimestamp(),
-            playCount: 1
-        };
-    } else {
-        progressData[paragraphId].playCount = (progressData[paragraphId].playCount || 0) + 1;
-    }
-
-    saveToLocalStorage(`tuvalu_${window.currentStudentId}_listening_progress`, progressData);
-
-    // Check if all paragraphs are completed
-    checkListeningCompletion();
-}
-
-function checkListeningCompletion() {
-    const progressData = loadFromLocalStorage(`tuvalu_${window.currentStudentId}_listening_progress`, {});
-    const allParagraphs = ['paragraph-1', 'paragraph-2-3', 'paragraph-4-6', 'paragraph-7-8'];
-    const completed = allParagraphs.every(p => progressData[p]);
-
-    if (completed) {
-        trackModuleCompletion('listening');
-    }
-}
-
-// Track module start
-function trackModuleStart(moduleName) {
-    if (!window.currentStudentId) return;
-
-    if (!window.studentProgress) {
-        window.studentProgress = {};
-    }
-
-    if (!window.studentProgress[moduleName]) {
-        window.studentProgress[moduleName] = { started: false, completed: false };
-    }
-
-    if (!window.studentProgress[moduleName].started) {
-        window.studentProgress[moduleName].started = true;
-        window.studentProgress[moduleName].startedAt = getCurrentTimestamp();
-
-        saveToLocalStorage(`tuvalu_${window.currentStudentId}_progress`, window.studentProgress);
-    }
-}
-
-// Track module completion
-function trackModuleCompletion(moduleName) {
-    if (!window.currentStudentId) return;
-
-    if (!window.studentProgress) {
-        window.studentProgress = {};
-    }
-
-    if (!window.studentProgress[moduleName]) {
-        window.studentProgress[moduleName] = { started: false, completed: false };
-    }
-
-    if (!window.studentProgress[moduleName].completed) {
-        window.studentProgress[moduleName].completed = true;
-        window.studentProgress[moduleName].completedAt = getCurrentTimestamp();
-
-        saveToLocalStorage(`tuvalu_${window.currentStudentId}_progress`, window.studentProgress);
-
-        // Update UI
-        updateOverallProgress();
-        updateModuleStatusIndicators();
-
-        // Show completion notification
-        showToast(`${moduleName} completed!`, 3000, 'success');
-    }
-}
+});});

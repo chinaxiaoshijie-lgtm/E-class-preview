@@ -1,4 +1,59 @@
 // Main Application Module
+
+// Global switchModule function (must be outside DOMContentLoaded)
+function switchModule(moduleName) {
+    const navItems = document.querySelectorAll('.nav-item');
+    const modules = document.querySelectorAll('.module');
+
+    // Update navigation
+    navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-module') === moduleName) {
+            item.classList.add('active');
+        }
+    });
+
+    // Update modules
+    modules.forEach(module => {
+        module.classList.remove('active');
+        if (module.id === moduleName) {
+            module.classList.add('active');
+        }
+    });
+
+    // Track module start
+    trackModuleStart(moduleName);
+
+    // Load dynamic content for specific modules
+    if (moduleName === 'reading') {
+        loadReadingContent(window.currentReadingLevel || 'basic');
+    } else if (moduleName === 'mindmap') {
+        setTimeout(() => renderMindMap(), 100);
+    } else if (moduleName === 'quiz') {
+        setTimeout(() => loadQuizQuestions(), 100);
+    } else if (moduleName === 'listening') {
+        // Listening content is already in HTML, just ensure it's visible
+        setTimeout(() => {
+            const listeningContent = document.getElementById('listening');
+            if (listeningContent) {
+                // Initialize mini audio players
+                if (window.initMiniAudioPlayers) {
+                    window.initMiniAudioPlayers();
+                }
+            }
+        }, 100);
+    }
+
+    // Update URL hash
+    window.location.hash = moduleName;
+
+    // Smooth scroll to top of module
+    const moduleElement = document.getElementById(moduleName);
+    if (moduleElement) {
+        smoothScrollTo(moduleElement, 100);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Navigation
     const navItems = document.querySelectorAll('.nav-item');
@@ -17,36 +72,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 switchModule(targetModule);
             });
         });
-    }
-
-    function switchModule(moduleName) {
-        // Update navigation
-        navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('data-module') === moduleName) {
-                item.classList.add('active');
-            }
-        });
-
-        // Update modules
-        modules.forEach(module => {
-            module.classList.remove('active');
-            if (module.id === moduleName) {
-                module.classList.add('active');
-            }
-        });
-
-        // Track module start
-        trackModuleStart(moduleName);
-
-        // Update URL hash
-        window.location.hash = moduleName;
-
-        // Smooth scroll to top of module
-        const moduleElement = document.getElementById(moduleName);
-        if (moduleElement) {
-            smoothScrollTo(moduleElement, 100);
-        }
     }
 
     function checkAutoLogin() {

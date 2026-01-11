@@ -97,11 +97,24 @@ function formatBilingualText(en, zh) {
 
 // Get course title in current language
 function getCourseTitle() {
+    if (typeof courseContent === 'undefined') {
+        console.error('courseContent is not defined');
+        return 'Course Title';
+    }
+
+    if (!window.currentLanguage) {
+        window.currentLanguage = 'en';
+    }
     return courseContent.title[window.currentLanguage] || courseContent.title.en;
 }
 
 // Get paragraph content in current language
 function getParagraphContent(level, paragraphKey) {
+    if (typeof courseContent === 'undefined') {
+        console.error('courseContent is not defined');
+        return '';
+    }
+
     const paragraph = courseContent.paragraphs[level][paragraphKey];
     if (!paragraph) return '';
 
@@ -110,6 +123,11 @@ function getParagraphContent(level, paragraphKey) {
 
 // Get vocabulary list
 function getVocabularyList() {
+    if (typeof courseContent === 'undefined') {
+        console.error('courseContent is not defined');
+        return [];
+    }
+
     return Object.entries(courseContent.vocabulary).map(([word, data]) => ({
         word,
         definition: data.definition[window.currentLanguage] || data.definition.en,
@@ -119,6 +137,11 @@ function getVocabularyList() {
 
 // Get mind map data in current language
 function getMindMapData() {
+    if (typeof mindMapData === 'undefined') {
+        console.error('mindMapData is not defined');
+        return { title: 'Mind Map', nodes: [] };
+    }
+
     return {
         title: mindMapData.title[window.currentLanguage] || mindMapData.title.en,
         nodes: mindMapData.nodes.map(node => ({
@@ -134,6 +157,11 @@ function getMindMapData() {
 
 // Get quiz data in current language
 function getQuizData() {
+    if (typeof quizData === 'undefined') {
+        console.error('quizData is not defined');
+        return [];
+    }
+
     return quizData.questions.map(question => ({
         ...question,
         question: question.question[window.currentLanguage] || question.question.en,
