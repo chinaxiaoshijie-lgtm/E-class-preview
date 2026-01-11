@@ -1,5 +1,17 @@
 // Data Management Module
 
+// Track data export
+function trackDataExport(studentId) {
+    const exportData = {
+        studentId: studentId,
+        timestamp: getCurrentTimestamp(),
+        date: getCurrentDate(),
+        userAgent: navigator.userAgent
+    };
+
+    saveToLocalStorage(`tuvalu_${studentId}_export_${getCurrentTimestamp()}`, exportData);
+}
+
 // Export all student data (must be global scope)
 function exportAllData() {
     if (!window.currentStudentId) {
@@ -29,7 +41,7 @@ function exportAllData() {
             discussions: loadFromLocalStorage(`tuvalu_${studentId}_discussions`, [])
         },
         login: {
-            lastLogin: loadFromLocalStorage(`tuvalu_last_student_id`, ''),
+            lastLogin: loadFromLocalStorage('tuvalu_last_student_id', ''),
             history: getAllStudentData(studentId)
         }
     };
@@ -42,29 +54,6 @@ function exportAllData() {
 
     // Track export
     trackDataExport(studentId);
-}
-
-// Initialize on DOMContentLoaded
-document.addEventListener('DOMContentLoaded', function() {
-    const dataExportBtn = document.getElementById('data-export');
-
-    // Data export button
-    if (dataExportBtn) {
-        dataExportBtn.addEventListener('click', exportAllData);
-    }
-
-    // Track export (no separate function needed)
-    
-    // Track data export
-    function trackDataExport(studentId) {
-    const exportData = {
-        studentId: studentId,
-        timestamp: getCurrentTimestamp(),
-        date: getCurrentDate(),
-        userAgent: navigator.userAgent
-    };
-
-    saveToLocalStorage(`tuvalu_${studentId}_export_${getCurrentTimestamp()}`, exportData);
 }
 
 // Get student statistics
@@ -257,3 +246,55 @@ function clearAllStudentData(studentId) {
         showToast('No data to clear', 3000, 'info');
     }
 }
+
+// Clear student data helper
+function clearStudentData(studentId) {
+    let keysCleared = 0;
+    const pattern = `tuvalu_${studentId}_`;
+    
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(pattern)) {
+            localStorage.removeItem(key);
+            keysCleared++;
+        }
+    }
+    
+    return keysCleared;
+}
+
+// Get all student data helper
+function getAllStudentData(studentId) {
+    const pattern = `tuvalu_${studentId}_`;
+    const data = [];
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(pattern)) {
+            try {
+                const item = JSON.parse(localStorage.getItem(key));
+                data.push(item);
+            } catch (error) {
+                console.error('Error parsing data:', error);
+            }
+        }
+    }
+    return data.sort((a, b) => new Date(a.date) - new Date(b.date));
+}
+
+// Export as CSV helper
+function exportAsCsv(data, filename) {
+    const headers = Object.keys(data[0]).join(',');
+    const rows = data.map(row => Object.values(row).join(','));
+    const csv = [headers, ...rows].join('\n');
+    downloadFile(csv, `${filename}.csv`, 'text/csv');
+}
+
+// Initialize on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', function() {
+    const dataExportBtn = document.getElementById('data-export');
+
+    // Data export button
+    if (dataExportBtn) {
+        dataExportBtn.addEventListener('click', exportAllData);
+    }
+});

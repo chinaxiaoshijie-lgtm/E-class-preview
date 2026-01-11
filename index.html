@@ -108,7 +108,7 @@
                             </div>
                         </div>
                         <div class="audio-speed-control">
-                            <span data-i18n="audio.speed">Speed:</span>
+                            <span data-i18n="audioBriefing.speed">Speed:</span>
                             <button class="speed-btn active" data-speed="1">1x</button>
                             <button class="speed-btn" data-speed="1.25">1.25x</button>
                             <button class="speed-btn" data-speed="1.5">1.5x</button>
@@ -117,7 +117,7 @@
                     <div class="subtitle-area">
                         <div id="subtitle-display" class="subtitle-text"></div>
                     </div>
-                    <button id="toggle-translation" class="btn btn-small" data-i18n="audio.toggleTranslation">Show Translation</button>
+                    <button id="toggle-translation" class="btn btn-small" data-i18n="audioBriefing.toggleTranslation">Show Translation</button>
                 </div>
             </section>
 
@@ -337,6 +337,8 @@
     <!-- Scripts -->
     <!-- Core Utilities (must load first) -->
     <script src="js/utils.js"></script>
+    <!-- Core Functions (must load after utils) -->
+    <script src="js/core.js"></script>
     <!-- Data Files -->
     <script src="data/data.js"></script>
     <script src="data/course-content.js"></script>
